@@ -20,7 +20,7 @@ function createDbPool(): DbPool {
 
 export function buildContainer(container: AwilixContainer<Cradle>): AwilixContainer<Cradle> {
   container.register({
-    dbPool: asFunction(createDbPool, { lifetime: Lifetime.SCOPED }),
+    dbPool: asFunction(createDbPool, { lifetime: Lifetime.SINGLETON }),
   });
 
   return container;
